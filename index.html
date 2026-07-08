@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة التأسيس | كاليستنكس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e0e;
+  --panel:#11181a;
+  --panel-2:#161f21;
+  --line:#213031;
+  --text:#e9f1ef;
+  --muted:#7c9391;
+  --neon:#3dffa0;
+  --neon-dim:#1c8f5c;
+  --danger:#ff6b5e;
+  --font-display:'Rajdhani', 'Cairo', sans-serif;
+  --font-body:'Cairo', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(circle at 15% 0%, rgba(61,255,160,0.06), transparent 40%),
+    radial-gradient(circle at 90% 20%, rgba(61,255,160,0.04), transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  min-height:100vh;
+  line-height:1.6;
+}
+.wrap{max-width:1000px; margin:0 auto; padding:0 20px 80px;}
+
+/* ===== HEADER / ID CARD ===== */
+header{
+  padding:40px 20px 30px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:36px;
+}
+.id-card{
+  max-width:1000px; margin:0 auto;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:28px;
+  align-items:center;
+  background:linear-gradient(160deg, var(--panel), var(--panel-2));
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:26px 28px;
+  position:relative;
+  overflow:hidden;
+}
+.id-card::before{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent, var(--neon), transparent);
+  height:2px; top:0; opacity:.6;
+}
+.id-tag{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--neon);
+  text-transform:uppercase;
+  border:1px solid var(--neon-dim);
+  padding:4px 10px;
+  border-radius:100px;
+  width:fit-content;
+  background:rgba(61,255,160,0.06);
+}
+.id-name{
+  font-family:var(--font-display);
+  font-size:34px;
+  font-weight:700;
+  margin:10px 0 4px;
+  letter-spacing:.5px;
+}
+.id-goal{color:var(--muted); font-size:15px; margin-bottom:16px;}
+.id-stats{display:flex; gap:26px; flex-wrap:wrap;}
+.id-stat{display:flex; flex-direction:column; gap:2px;}
+.id-stat b{font-family:var(--font-mono); font-size:22px; color:var(--neon);}
+.id-stat span{font-size:12px; color:var(--muted);}
+.id-ring{
+  width:110px; height:110px;
+  border-radius:50%;
+  border:2px solid var(--neon-dim);
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+  box-shadow:0 0 24px rgba(61,255,160,0.15) inset;
+}
+.id-ring span{
+  font-family:var(--font-mono); font-size:26px; font-weight:700; color:var(--neon);
+}
+@media(max-width:560px){
+  .id-card{grid-template-columns:1fr; text-align:center;}
+  .id-ring{margin:0 auto;}
+  .id-stats{justify-content:center;}
+}
+
+/* ===== SECTION LABEL ===== */
+.section-label{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--neon);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+  display:flex; align-items:center; gap:10px;
+}
+.section-label::after{content:""; flex:1; height:1px; background:var(--line);}
+h2.section-title{
+  font-family:var(--font-display);
+  font-size:26px;
+  margin-bottom:22px;
+  font-weight:700;
+}
+
+/* ===== XP / WEEKLY PROGRESS BAR ===== */
+.xp-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px 22px;
+  margin-bottom:34px;
+}
+.xp-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
+.xp-top b{font-family:var(--font-mono); color:var(--neon); font-size:14px;}
+.xp-track{
+  height:10px; background:#0d1516; border-radius:100px; overflow:hidden; border:1px solid var(--line);
+}
+.xp-fill{
+  height:100%; width:0%;
+  background:linear-gradient(90deg, var(--neon-dim), var(--neon));
+  box-shadow:0 0 12px rgba(61,255,160,0.6);
+  transition:width .4s ease;
+}
+
+/* ===== DAY STRIP ===== */
+.day-strip{
+  display:grid;
+  grid-template-columns:repeat(7, 1fr);
+  gap:10px;
+  margin-bottom:26px;
+}
+.day-chip{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 6px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+  position:relative;
+}
+.day-chip:hover{border-color:var(--neon-dim); transform:translateY(-2px);}
+.day-chip.active{border-color:var(--neon); box-shadow:0 0 16px rgba(61,255,160,0.25);}
+.day-chip.rest{opacity:.55;}
+.day-chip .dname{font-family:var(--font-display); font-weight:700; font-size:15px;}
+.day-chip .dtype{font-size:10.5px; color:var(--muted); margin-top:3px;}
+.day-chip .dcheck{
+  position:absolute; top:6px; left:6px;
+  width:16px; height:16px; border-radius:50%;
+  border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; color:transparent;
+}
+.day-chip.done .dcheck{background:var(--neon); border-color:var(--neon); color:#04140b; content:"";}
+.day-chip.done .dcheck::after{content:"✓";}
+@media(max-width:700px){
+  .day-strip{grid-template-columns:repeat(4,1fr);}
+}
+
+/* ===== EXERCISE PANEL ===== */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:26px;
+  min-height:200px;
+}
+.panel-head{
+  display:flex; justify-content:space-between; align-items:flex-start;
+  flex-wrap:wrap; gap:12px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:16px; margin-bottom:18px;
+}
+.panel-head h3{font-family:var(--font-display); font-size:24px; font-weight:700;}
+.panel-head p{color:var(--muted); font-size:13.5px; margin-top:4px; max-width:520px;}
+.done-btn{
+  background:transparent;
+  border:1px solid var(--neon-dim);
+  color:var(--neon);
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  padding:9px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.2s;
+}
+.done-btn:hover{background:rgba(61,255,160,0.08);}
+.done-btn.on{background:var(--neon); color:#04140b; border-color:var(--neon);}
+
+.exercise{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px 18px;
+  margin-bottom:12px;
+  background:var(--panel-2);
+}
+.ex-top{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline;}
+.ex-name{font-family:var(--font-display); font-weight:700; font-size:18px;}
+.ex-scheme{font-family:var(--font-mono); color:var(--neon); font-size:14px; white-space:nowrap;}
+.ex-note{color:var(--muted); font-size:13.5px; margin-top:6px; line-height:1.7;}
+
+.rest-msg{
+  text-align:center; padding:50px 10px; color:var(--muted);
+}
+.rest-msg .big{font-family:var(--font-display); font-size:22px; color:var(--text); margin-bottom:6px;}
+
+/* ===== NOTES ===== */
+.coach-note{
+  margin-top:34px;
+  border-right:3px solid var(--neon-dim);
+  padding:14px 18px;
+  background:var(--panel);
+  border-radius:0 10px 10px 0;
+  font-size:14px;
+  color:var(--muted);
+}
+.coach-note b{color:var(--text);}
+
+footer{
+  text-align:center; color:var(--muted); font-size:12px; padding:30px 0 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="id-card">
+    <div class="id-ring"><span id="ringPct">0%</span></div>
+    <div>
+      <div class="id-tag">ملف المتدرب</div>
+      <div class="id-name">خطة التأسيس — كاليستنكس</div>
+      <div class="id-goal">الهدف الحالي: بناء أساس وقوة قبل الانتقال لأي حركة متقدمة</div>
+      <div class="id-stats">
+        <div class="id-stat"><b>175</b><span>سم</span></div>
+        <div class="id-stat"><b>65</b><span>كجم</span></div>
+        <div class="id-stat"><b>19</b><span>سنة</span></div>
+        <div class="id-stat"><b>0</b><span>مهارات مكتسبة (دلوقتي)</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="section-label">تقدّم الأسبوع</div>
+  <div class="xp-box">
+    <div class="xp-top">
+      <b id="xpText">0 / 5 أيام تدريب</b>
+      <b id="xpPct">0%</b>
+    </div>
+    <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+  </div>
+
+  <div class="section-label">الجدول الأسبوعي</div>
+  <h2 class="section-title">اضغط على اليوم</h2>
+
+  <div class="day-strip" id="dayStrip"></div>
+
+  <div class="panel" id="panel"></div>
+
+  <div class="coach-note">
+    <b>ملاحظة:</b> الجدول ده مبني على إنك تبدأ من الصفر تماماً. متستعجلش على التقدم للتمرين اللي بعده — لو حسيت إن التكنيك مش نضيف (جسمك بيلف، كتفك بترتفع، ضهرك بيتقوس) ارجع خطوة لورا وثبّت عليها. القوة الحقيقية بتتبني في التفاصيل مش في عدد العدات.
+  </div>
+
+  <footer>خطة شخصية — حدّث بياناتك مع تطور مستواك</footer>
+</div>
+
+<script>
+const DATA = {
+  1: {
+    name:"السبت", type:"دفع (Push)", rest:false,
+    exercises:[
+      {name:"ضغط مائل (Incline Push-ups)", scheme:"4 × 8-12", note:"إيدك على حاجة مرتفعة (كرسي أو حافة سرير). كل ما الزاوية أعلى كل ما التمرين أسهل. حافظ على جسمك خط مستقيم من كتفك لكعبك، وابعد بطنك من الأرض."},
+      {name:"ضغط الركبة (Knee Push-ups)", scheme:"3 × 10-12", note:"ركبتك على الأرض بدل رجلك، إيدك بعرض الكتف. النزول ببطء لحد ما صدرك يقرب من الأرض، والصعود بقوة."},
+      {name:"بايك بوش أب مبسط (Pike Push-ups)", scheme:"3 × 6-8", note:"وقفة الـ V المقلوب، ركبتين مفرودين شوية لو صعبة. النزول براسك لقدام على الأرض بيشغل الكتف بشكل مباشر."},
+      {name:"بلانك مع لمس الكتف", scheme:"3 × 20 لمسة", note:"وضعية بلانك عالي، تلمس كتفك اليمين بإيدك الشمال والعكس، من غير ما حوضك يميل يمين أو شمال."}
+    ]
+  },
+  2: {
+    name:"الأحد", type:"سحب (Pull)", rest:false,
+    exercises:[
+      {name:"سحب أسترالي (Australian Pull-ups)", scheme:"4 × 8-10", note:"تحت طاولة ثابتة أو بار واطي، جسمك مايل ورجلك على الأرض. اسحب صدرك للبار، واقبض الكتف قبل ما تسحب بالدراع."},
+      {name:"نيجاتيف عقلة (Negative Pull-ups)", scheme:"3 × 3-5", note:"اطلع فوق البار (بمساعدة كرسي لو محتاج) وانزل ببطء شديد، 4-5 ثواني للنزلة الواحدة. ده أهم تمرين هيوصلك للعقلة الكاملة."},
+      {name:"شد لوح الكتف (Scapular Pulls)", scheme:"3 × 8-10", note:"معلق على البار بدراع مفرودة، من غير ما تسحب بالدراع، ارفع جسمك بس بشد لوح الكتف لتحت. حركة صغيرة بس فعالة جداً."},
+      {name:"تعليق سلبي (Dead Hang)", scheme:"3 × 20-30 ثانية", note:"معلق بالكامل على البار. بيقوي قبضة إيدك وكتفك وبيحضرك للسحب الحقيقي."}
+    ]
+  },
+  3: {
+    name:"الاتنين", type:"رجلين (Legs)", rest:false,
+    exercises:[
+      {name:"سكوات بوزن الجسم", scheme:"4 × 15", note:"رجلك بعرض الكتف، انزل لحد ما فخدك يبقى موازي للأرض تقريباً. ركبتك تتحرك في اتجاه صوابعك مش لجوه."},
+      {name:"طعنات ثابتة (Static Lunges)", scheme:"3 × 10 لكل رجل", note:"خطوة ثابتة لقدام، انزل لحد ما ركبتك الخلفية تقرب من الأرض من غير ما تلمسها. الجزء العلوي من جسمك ثابت."},
+      {name:"جسر الأرداف (Glute Bridges)", scheme:"3 × 15", note:"نايم على ضهرك، ركبتين مثنية، ارفع حوضك لفوق واعصر في الأردافك في أعلى نقطة."},
+      {name:"رفعات كعب (Calf Raises)", scheme:"3 × 15-20", note:"واقف عادي، اترفع على صوابعك ببطء، وانزل ببطء أكتر. لو عايز تحدي زود صوابعك على حرف درجة سلم."}
+    ]
+  },
+  4: {name:"التلات", type:"راحة", rest:true},
+  5: {
+    name:"الأربع", type:"دفع + كور", rest:false,
+    exercises:[
+      {name:"ضغط مائل — زاوية أوطى", scheme:"4 × 10-12", note:"نفس تمرين ضغط مائل بس على حاجة أوطى من الأسبوع اللي فات لو حسيت إنك جاهز. المبدأ الأساسي زي ما هو."},
+      {name:"ضغط مثلث بالركبة", scheme:"3 × 8", note:"إيدك تحت صدرك مباشرة بشكل مثلث (سبابة وإبهام بيلمسوا بعض)، ده بيشتغل على الترايسبس بشكل أكبر."},
+      {name:"بلانك", scheme:"3 × 30-40 ثانية", note:"جسمك خط واحد من كتفك لكعبك، بطنك مشدودة، متخليش حوضك ينزل أو يترفع."},
+      {name:"ديد باج (Dead Bug)", scheme:"3 × 10 لكل جنب", note:"نايم على ضهرك، ابسط دراع ورجل عكسيين ببطء من غير ما ضهرك يرتفع عن الأرض. تمرين ممتاز لثبات الجذع."}
+    ]
+  },
+  6: {
+    name:"الخميس", type:"سحب + رجلين", rest:false,
+    exercises:[
+      {name:"سحب أسترالي", scheme:"4 × 10", note:"نفس تمرين يوم السحب، حاول تزود عدد العدات أو تقلل ميل جسمك عن الأرض عشان تزود الصعوبة تدريجياً."},
+      {name:"نيجاتيف عقلة", scheme:"3 × 5", note:"استمر على التدرج، وحاول تطول مدة النزلة كل أسبوع شوية."},
+      {name:"صعود درجة (Step-ups)", scheme:"3 × 10 لكل رجل", note:"على كرسي ثابت أو أول درجة سلم، اطلع بالكامل وارجع ببطء. متدفعش بالرجل التانية، خلي الشغل كله على الرجل اللي بتطلع بيها."},
+      {name:"جلسة الحيط (Wall Sit)", scheme:"3 × 20-30 ثانية", note:"ضهرك على الحيط وركبتك بزاوية 90 درجة، زي إنك قاعد على كرسي وهمي. تمرين تحمل ممتاز لعضلات الفخد."}
+    ]
+  },
+  7: {name:"الجمعة", type:"راحة", rest:true}
+};
+
+const STORAGE_KEY = "cal_progress_v1";
+let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let activeDay = null;
+
+const strip = document.getElementById("dayStrip");
+const panel = document.getElementById("panel");
+
+function saveProgress(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+function renderStrip(){
+  strip.innerHTML = "";
+  Object.keys(DATA).forEach(key=>{
+    const d = DATA[key];
+    const chip = document.createElement("div");
+    chip.className = "day-chip" + (d.rest ? " rest" : "") + (progress[key] ? " done" : "") + (activeDay==key ? " active":"");
+    chip.innerHTML = `
+      <div class="dcheck"></div>
+      <div class="dname">${d.name}</div>
+      <div class="dtype">${d.type}</div>
+    `;
+    chip.onclick = ()=>{ activeDay = key; renderStrip(); renderPanel(key); };
+    strip.appendChild(chip);
+  });
+}
+
+function renderPanel(key){
+  const d = DATA[key];
+  if(d.rest){
+    panel.innerHTML = `
+      <div class="rest-msg">
+        <div class="big">يوم راحة</div>
+        <div>العضلة بتكبر وانت مرتاح مش وانت بتتمرن. لو حابب تتحرك، مشي خفيف أو تمدد بسيط يكفي.</div>
+      </div>`;
+    return;
+  }
+  const isDone = !!progress[key];
+  panel.innerHTML = `
+    <div class="panel-head">
+      <div>
+        <h3>${d.name} — ${d.type}</h3>
+        <p>خد راحة 60-90 ثانية بين كل مجموعة والتانية. لو حسيت التكنيك بيبوظ قبل ما تخلص العدات، وقف قبل ما تكمل بشكل غلط.</p>
+      </div>
+      <button class="done-btn ${isDone ? 'on':''}" id="doneBtn">${isDone ? '✓ خلصت اليوم ده' : 'علّم إني خلصت'}</button>
+    </div>
+    <div id="exList"></div>
+  `;
+  const list = document.getElementById("exList");
+  d.exercises.forEach(ex=>{
+    const div = document.createElement("div");
+    div.className = "exercise";
+    div.innerHTML = `
+      <div class="ex-top">
+        <div class="ex-name">${ex.name}</div>
+        <div class="ex-scheme">${ex.scheme}</div>
+      </div>
+      <div class="ex-note">${ex.note}</div>
+    `;
+    list.appendChild(div);
+  });
+
+  document.getElementById("doneBtn").onclick = ()=>{
+    progress[key] = !progress[key];
+    saveProgress();
+    renderStrip();
+    renderPanel(key);
+    renderXP();
+  };
+}
+
+function renderXP(){
+  const workoutDays = Object.keys(DATA).filter(k=>!DATA[k].rest);
+  const doneCount = workoutDays.filter(k=>progress[k]).length;
+  const pct = Math.round((doneCount/workoutDays.length)*100);
+  document.getElementById("xpText").textContent = `${doneCount} / ${workoutDays.length} أيام تدريب`;
+  document.getElementById("xpPct").textContent = pct + "%";
+  document.getElementById("xpFill").style.width = pct + "%";
+  document.getElementById("ringPct").textContent = pct + "%";
+}
+
+// init
+renderStrip();
+const firstWorkoutDay = Object.keys(DATA).find(k=>!DATA[k].rest);
+activeDay = firstWorkoutDay;
+renderStrip();
+renderPanel(firstWorkoutDay);
+renderXP();
+</script>
+</body>
+</html>
